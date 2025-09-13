@@ -42,20 +42,20 @@ services:
     volumes:
       - db-data:/var/lib/mysql
 
-#  PhpMyAdmin service
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    container_name: actors-phpmyadmin
-    env_file:
-      - .env
-    environment:
-      PMA_ARBITRARY: 1
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-      PMA_HOST: mysql
-    ports:
-      - "8081:80"
-    depends_on:
-      - mysql
+#  PhpMyAdmin service use only localy
+  # phpmyadmin:
+  #   image: phpmyadmin/phpmyadmin
+  #   container_name: actors-phpmyadmin
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     PMA_ARBITRARY: 1
+  #     MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+  #     PMA_HOST: mysql
+  #   ports:
+  #     - "8081:80"
+  #   depends_on:
+  #     - mysql
 
 volumes:
   db-data:

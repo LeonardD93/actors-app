@@ -92,9 +92,6 @@ public function extract(string $description): array
         ->post('/v1/responses', $payload)
         ->throw();
 
-    \Log::info("stampo response gpt");
-    \Log::info($res);
-
     $json = $res->json();
     $raw  = $this->extractOutputText($json); // usa la helper che abbiamo aggiunto
 
